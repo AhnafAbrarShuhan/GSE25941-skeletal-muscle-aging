@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  If you use this project or its analysis workflow in your research, please cite it
+  using the metadata below.
+title: >-
+  Age-Associated Transcriptional Changes in Human Skeletal Muscle: A Reanalysis
+  of GEO Dataset GSE25941
+authors:
+  - name: Ahnaf Abrar Shuhan
+version: 1.0.0
+type: software
+abstract: >-
+  An independent computational reanalysis of the publicly available GEO dataset
+  GSE25941, investigating age-associated gene-expression differences in human
+  vastus lateralis skeletal muscle. The workflow uses R and Bioconductor for
+  expression quality control, principal component analysis, differential
+  expression analysis with limma, probe annotation, Gene Ontology and KEGG
+  over-representation analysis, Gene Set Enrichment Analysis, and leading-edge
+  gene examination.
+keywords:
+  - bioinformatics
+  - computational biology
+  - skeletal muscle
+  - ageing
+  - gene expression
+  - microarray
+  - GEO
+  - GSE25941
+  - limma
+  - Gene Set Enrichment Analysis
+license: MIT
