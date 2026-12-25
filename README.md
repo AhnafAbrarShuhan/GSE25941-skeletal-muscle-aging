@@ -1,6 +1,10 @@
 # Age-Associated Gene Expression Changes in Human Skeletal Muscle: A Reanalysis of GSE25941
 
+**Main finding:** Muscle aging was mainly associated with lower expression of mitochondrial and energy-related genes, with weaker evidence of higher expression of immune and splicing genes.
+
 An independent reanalysis of a public microarray dataset, using R 4.6.1 and Bioconductor 3.23.
+
+**[Read the full report](report/Report.pdf)**
 
 **Research question:** Which genes and biological pathways differ in expression between young and older adults in human skeletal muscle?
 
@@ -15,7 +19,7 @@ The scripts download the data from GEO, so it is not stored in this repository.
 
 ## Methods
 
-1. **Preprocessing:** GEO-provided MAS 5.0 values. Probe sets with a mean signal of at least 500 in either age group were kept (21,605 of 54,675), then log2-transformed. No further normalization.
+1. **Preprocessing:** GEO-provided MAS 5.0 values. Probe sets with a mean signal of at least 500 in either age group were kept (21,605 of 54,675), then log2-transformed. No further normalization. Raue et al. (2012) used the same intensity cut-off but also required a Present or Marginal detection call, which was not applied here.
 2. **Quality control:** PCA of the 5,000 most variable probe sets. No samples were excluded.
 3. **Differential expression:** `limma` with age group and sex (`trend = TRUE`), Benjamini–Hochberg FDR < 0.05.
 4. **Gene mapping:** only probe sets with a single Entrez ID were used. Probe sets for the same gene were averaged for the gene-level analysis (10,609 genes).
@@ -23,8 +27,6 @@ The scripts download the data from GEO, so it is not stored in this repository.
 6. **GSEA:** GO Biological Process, genes ranked by moderated t-statistic. Positive NES means higher in older adults.
 
 ## Key results
-
-Muscle aging was mainly associated with **lower expression of mitochondrial and energy-related genes**, with weaker evidence of higher expression of immune and splicing genes.
 
 ### Differential expression
 
@@ -40,11 +42,11 @@ Muscle aging was mainly associated with **lower expression of mitochondrial and 
 | Higher in young | 847 | 75 (18 after simplification) | 22 |
 | Higher in older | 885 | 2 (renal system and kidney development) | 2 (pertussis; complement and coagulation cascades) |
 
-Ten genes with probe sets in opposite directions were excluded from both lists.
+Input genes are those with at least one significant probe set, so these counts differ from the gene-level counts above, which come from averaging the probe sets of each gene. Ten genes with significant probe sets in opposite directions were excluded from both lists.
 
 ### GSEA
 
-236 terms were significant: 104 higher in older and 132 higher in young adults (78 after simplification).
+236 GO terms were significant: 104 higher in older and 132 higher in young adults. Removing redundant terms with `simplify()` left 78 (41 higher in older, 37 higher in young adults).
 
 | GO term | NES | Adjusted P |
 |---|---:|---:|
@@ -55,7 +57,7 @@ Ten genes with probe sets in opposite directions were excluded from both lists.
 | mRNA splicing, via spliceosome | 1.75 | 3.3 × 10⁻⁴ |
 | Regulation of leukocyte activation | 1.72 | 1.5 × 10⁻³ |
 
-mRNA splicing ranked 11th and leukocyte activation 24th of the 104 older-associated terms.
+The first four terms are the two most significant simplified terms in each direction. The last two were chosen from the full results to compare with Ubaida-Mohien et al. (2019), so they are exploratory. mRNA splicing ranked 11th and leukocyte activation 24th of the 104 older-associated terms.
 
 ### Leading-edge genes (exploratory)
 
@@ -67,11 +69,15 @@ mRNA splicing ranked 11th and leukocyte activation 24th of the 104 older-associa
 
 The immune and splicing sets shared one gene (*METTL14*).
 
+## Comparison with published work
+
+These patterns agree with a protein study of 58 healthy adults aged 20–87 (Ubaida-Mohien et al., 2019), which found fewer mitochondrial proteins and more immune and splicing proteins with age. It measured proteins in different people, so it supports these results but does not replicate them.
+
 ## Figures
 
 ![PCA](results/figures/Figure_1_PCA.png)
 
-PC1 (20%) mainly separates the sexes; PC2 explains 12%.
+PC1 (20%) mainly separates the sexes, although one older male groups with the females. PC2 (12%) separates the age groups fairly well in women and less clearly in men.
 
 ![GSEA dot plot](results/figures/Figure_7_GSEA_Dotplot.png)
 
@@ -122,6 +128,7 @@ An internet connection is required. Package versions are listed in `sessionInfo.
 - Small, single dataset (36 people), with no independent or laboratory validation.
 - Two age groups at one time point, so causality cannot be shown.
 - Whole muscle tissue, so changes may reflect differences in cell composition.
+- Physical activity and muscle fibre type were not adjusted for, and either could contribute to the differences.
 - Enrichment terms share genes. Disease-named KEGG pathways are not evidence of disease.
 
 ## Main references
