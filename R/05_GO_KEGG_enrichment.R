@@ -116,14 +116,9 @@ print(p_go_young)
 
 # Figure 4 old GO dot plot
 
-p_go_old <- NULL
-if (nrow(go_old_df) > 0) {
-  p_go_old <- dotplot(go_old, showCategory = 15,
-                      title = "GO Biological Process - Higher in Old")
-  print(p_go_old)
-} else {
-  message("No significant GO terms for the older list: Figure 4 skipped.")
-}
+p_go_old <- dotplot(go_old, showCategory = 15,
+                    title = "GO Biological Process - Higher in Old")
+print(p_go_old)
 
 
 
@@ -235,11 +230,5 @@ print(p_kegg_young)
 
 # Figure 6: Old KEGG dot plot
 
-p_kegg_old <- NULL
-if (nrow(kegg_old_df) > 0) {
-  p_kegg_old <- dotplot(kegg_old, showCategory = 15,
-                        title = "KEGG Pathway Enrichment - Higher in Old")
-  print(p_kegg_old)
-} else {
-  message("No significant KEGG terms for the older list: Figure 6 skipped.")
-}
+# No KEGG pathway is significant for the older list, so there is no Figure 6.
+# The (empty) result table is still saved by 07_export_results.R.

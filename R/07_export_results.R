@@ -103,6 +103,13 @@ write.csv(
 
 
 
+# Supplementary boxplot of the filtered log2 data (salmon = Old)
+png(file.path(figure_dir, "Supp_Boxplot.png"), width = 2400, height = 1400, res = 250)
+boxplot(exprs(eset_log2),
+        col = c(Old = "salmon", Young = "turquoise")[pheno$`age:ch1`],
+        las = 2, cex.axis = 0.6, ylab = "log2 expression")
+dev.off()
+
 ggsave(file.path(figure_dir, "Figure_1_PCA.png"), plot = p_pca, width = 7,
        height = 5, dpi = 300)
 
@@ -113,22 +120,12 @@ ggsave(file.path(figure_dir, "Figure_3_GO_Young.png"), plot = p_go_young,
        width = 8, height = 8, dpi = 300)
 
 
-if (!is.null(p_go_old)) {
-  ggsave(file.path(figure_dir, "Figure_4_GO_Old.png"), plot = p_go_old,
-         width = 8, height = 4, dpi = 300)
-} else {
-  unlink(file.path(figure_dir, "Figure_4_GO_Old.png"))  # remove the figure from the old run
-}
+ggsave(file.path(figure_dir, "Figure_4_GO_Old.png"), plot = p_go_old,
+       width = 8, height = 4, dpi = 300)
 
 ggsave(file.path(figure_dir, "Figure_5_KEGG_Young.png"), plot = p_kegg_young,
        width = 8, height = 6, dpi = 300)
 
-if (!is.null(p_kegg_old)) {
-  ggsave(file.path(figure_dir, "Figure_6_KEGG_Old.png"), plot = p_kegg_old,
-         width = 8, height = 4, dpi = 300)
-} else {
-  unlink(file.path(figure_dir, "Figure_6_KEGG_Old.png"))  # remove the figure from the old run
-}
 
 ggsave(file.path(figure_dir, "Figure_7_GSEA_Dotplot.png"), plot = p_gsea_dot,
        width = 8, height = 7, dpi = 300)

@@ -3,8 +3,8 @@ message: >-
   If you use this project or its analysis workflow in your research, please cite it
   using the metadata below.
 title: >-
-  Age-Associated Transcriptional Changes in Human Skeletal Muscle: A Reanalysis
-  of GEO Dataset GSE25941
+  Age-Associated Gene Expression Changes in Human Skeletal Muscle: A Reanalysis of GSE25941
+
 authors:
   - name: Ahnaf Abrar Shuhan
 version: 1.0.0
@@ -15,7 +15,7 @@ abstract: >-
   vastus lateralis skeletal muscle. The workflow uses R and Bioconductor for
   expression quality control, principal component analysis, differential
   expression analysis with limma, probe annotation, Gene Ontology and KEGG
-  over-representation analysis, Gene Set Enrichment Analysis, and leading-edge
+  over-representation analysis, Gene Set Enrichment Analysis and leading-edge
   gene examination.
 keywords:
   - bioinformatics
