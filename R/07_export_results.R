@@ -91,6 +91,9 @@ write.csv(
 # 4. Saving the complete gene-level results
 #============================================
 
+gene_results$SYMBOL <- mapIds(org.Hs.eg.db, keys = gene_results$ENTREZID,
+                              column = "SYMBOL", keytype = "ENTREZID")
+
 write.csv(
   gene_results,
   file.path(table_dir, "Gene_Level_Limma_Results.csv"),
@@ -110,14 +113,22 @@ ggsave(file.path(figure_dir, "Figure_3_GO_Young.png"), plot = p_go_young,
        width = 8, height = 8, dpi = 300)
 
 
-ggsave(file.path(figure_dir, "Figure_4_GO_Old.png"), plot = p_go_old,
-       width = 8, height = 4, dpi = 300)
+if (!is.null(p_go_old)) {
+  ggsave(file.path(figure_dir, "Figure_4_GO_Old.png"), plot = p_go_old,
+         width = 8, height = 4, dpi = 300)
+} else {
+  unlink(file.path(figure_dir, "Figure_4_GO_Old.png"))  # remove the figure from the old run
+}
 
 ggsave(file.path(figure_dir, "Figure_5_KEGG_Young.png"), plot = p_kegg_young,
        width = 8, height = 6, dpi = 300)
 
-ggsave(file.path(figure_dir, "Figure_6_KEGG_Old.png"), plot = p_kegg_old,
-       width = 8, height = 4, dpi = 300)
+if (!is.null(p_kegg_old)) {
+  ggsave(file.path(figure_dir, "Figure_6_KEGG_Old.png"), plot = p_kegg_old,
+         width = 8, height = 4, dpi = 300)
+} else {
+  unlink(file.path(figure_dir, "Figure_6_KEGG_Old.png"))  # remove the figure from the old run
+}
 
 ggsave(file.path(figure_dir, "Figure_7_GSEA_Dotplot.png"), plot = p_gsea_dot,
        width = 8, height = 7, dpi = 300)

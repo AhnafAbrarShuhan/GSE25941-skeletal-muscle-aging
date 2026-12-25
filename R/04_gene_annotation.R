@@ -313,3 +313,15 @@ length(universe_entrez)
 sum(old_gene_ids %in% universe_entrez)
 
 sum(young_gene_ids %in% universe_entrez)
+
+# Gene-level gene lists for over-representation analysis
+# (these replace the probe-set-based lists created above)
+id <- trimws(as.character(gpl_annot$ENTREZ_GENE_ID[match(rownames(eset_log2), gpl_annot$ID)]))
+ok <- !is.na(id) & id != "" & !grepl("///", id, fixed = TRUE)
+m  <- avereps(exprs(eset_log2)[ok, ], ID = id[ok])
+tt <- topTable(eBayes(lmFit(m[, rownames(design)], design), trend = TRUE),
+               coef = "AgeOld", number = Inf)
+old_gene_ids   <- rownames(tt)[tt$adj.P.Val < 0.05 & tt$logFC > 0]
+young_gene_ids <- rownames(tt)[tt$adj.P.Val < 0.05 & tt$logFC < 0]
+length(old_gene_ids)
+length(young_gene_ids)

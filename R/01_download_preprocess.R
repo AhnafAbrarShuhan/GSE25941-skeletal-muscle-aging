@@ -9,6 +9,8 @@ gse <- getGEO("GSE25941", GSEMatrix = TRUE, getGPL = FALSE, destdir = data_dir)
 class(gse)
 length(gse)
 eset <- gse[[1]]
+# GSM637546: labelled male, but XIST and Y-gene expression indicate female
+eset <- eset[, colnames(eset) != "GSM637546"]
 class(eset)
 dim(exprs(eset))
 head(pData(eset))
@@ -73,3 +75,10 @@ tapply(apply(exprs(eset_log2), 2, median), age_group, summary)
 
 # METADATA
 pheno <- pData(eset_log2)
+
+# Save the filtered log2 boxplot
+png(file.path(figure_dir, "Supp_Boxplot.png"), width = 2400, height = 1400, res = 250)
+boxplot(exprs(eset_log2),
+        col = ifelse(age_group == "Old", "salmon", "turquoise"),
+        las = 2, cex.axis = 0.6, ylab = "log2 expression")
+dev.off()
