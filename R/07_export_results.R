@@ -127,20 +127,20 @@ ggsave(file.path(figure_dir, "Figure_5_KEGG_Young.png"), plot = p_kegg_young,
        width = 8, height = 6, dpi = 300)
 
 
-ggsave(file.path(figure_dir, "Figure_7_GSEA_Dotplot.png"), plot = p_gsea_dot,
+ggsave(file.path(figure_dir, "Figure_6_GSEA_Dotplot.png"), plot = p_gsea_dot,
        width = 8, height = 7, dpi = 300)
 
-# Save Figure 8 directly to PNG
+# Save Figure 7 directly to PNG
 ggsave(
-  filename = file.path(figure_dir, "Figure_8_GSEA_top_biological_processes.png"),
+  filename = file.path(figure_dir, "Figure_7_GSEA_top_biological_processes.png"),
   plot = p_oxphos,
   width = 8,
   height = 7,
   dpi = 300
 )
 
-# Figure 9 Heatmap
-ggsave(file.path(figure_dir, "Figure_9_Heatmap.png"), p_heat,
+# Figure 8 Heatmap
+ggsave(file.path(figure_dir, "Figure_8_Heatmap.png"), p_heat,
        width = 8, height = 7, dpi = 300)
 
 

@@ -77,7 +77,7 @@ These patterns agree with a protein study of 58 healthy adults aged 20–87 (Uba
 
 PC1 (19.8%) mainly separates the sexes. PC2 (12.3%) separates the age groups fairly well in women and less clearly in men.
 
-![GSEA dot plot](results/figures/Figure_7_GSEA_Dotplot.png)
+![GSEA dot plot](results/figures/Figure_6_GSEA_Dotplot.png)
 
 The 20 most significant simplified GSEA terms.
 
@@ -86,8 +86,8 @@ Other figures in `results/figures/`:
 - [Volcano plot](results/figures/Figure_2_Volcano.png)
 - GO terms: [young](results/figures/Figure_3_GO_Young.png), [older](results/figures/Figure_4_GO_Old.png)
 - KEGG pathways: [young](results/figures/Figure_5_KEGG_Young.png) (none were significant for the older list)
-- [GSEA enrichment curves](results/figures/Figure_8_GSEA_top_biological_processes.png)
-- [Heatmap of the top 30 genes](results/figures/Figure_9_Heatmap.png)
+- [GSEA enrichment curves](results/figures/Figure_7_GSEA_top_biological_processes.png)
+- [Heatmap of the top 30 genes](results/figures/Figure_8_Heatmap.png)
 
 ## Result tables
 
